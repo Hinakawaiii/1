@@ -1,0 +1,62 @@
+{
+  "id": "astral-neko-day",
+  "label": "Astral Neko",
+  "mode": "light",
+  "seeds": {
+    "background": "#F7F5FC",
+    "foreground": "#1B1930",
+    "primary": "#5E4AE3",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#4C36B5",
+    "sidebar": "#EEEAF8",
+    "card": "#FFFFFF",
+    "homeGlow": "#7F6BFF26",
+    "border": "#1B19301C",
+    "cardBorder": "#1B193016",
+    "link": "#0E6694",
+    "success": "#156E48",
+    "warning": "#8D5200",
+    "error": "#B82854",
+    "sidebarStrong": "#E4DEF3",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#1B193034",
+    "cardBorderStrong": "#1B19302A"
+  },
+  "syntax": {
+    "comment": "#5C587A",
+    "punctuation": "#4B476B",
+    "property": "#8E2E7A",
+    "deleted": "#B82854",
+    "inserted": "#156E48",
+    "tag": "#9C2562",
+    "constant": "#5E4AE3",
+    "number": "#8D5200",
+    "string": "#156E48",
+    "attrName": "#8D5200",
+    "builtin": "#0E6694",
+    "operator": "#4B476B",
+    "variable": "#1B1930",
+    "attrValue": "#156E48",
+    "keyword": "#8A2BE2",
+    "function": "#0E6694",
+    "className": "#7D4800",
+    "regex": "#8E2E7A"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/astral-neko-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/astral-neko-day-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.85
+    },
+    "chatColumn": {
+      "src": "assets/astral-neko-day-column.svg",
+      "rendering": "auto",
+      "opacity": 0.85
+    }
+  }
+}

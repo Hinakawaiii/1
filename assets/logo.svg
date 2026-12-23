@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#191B3A"/>
+      <stop offset="55%" stop-color="#0D1024"/>
+      <stop offset="100%" stop-color="#1A1230"/>
+    </linearGradient>
+    <linearGradient id="ring" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#68E1FD"/>
+      <stop offset="50%" stop-color="#A59EFF"/>
+      <stop offset="100%" stop-color="#EC8BFF"/>
+    </linearGradient>
+    <linearGradient id="starGrad" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#7AE4FF"/>
+      <stop offset="48%" stop-color="#C8B6FF"/>
+      <stop offset="100%" stop-color="#F59EEB"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="56%" r="40%">
+      <stop offset="0%" stop-color="#A59EFF" stop-opacity="0.48"/>
+      <stop offset="100%" stop-color="#A59EFF" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect x="10" y="10" width="108" height="108" rx="28" fill="url(#bg)"/>
+  <rect x="13" y="13" width="102" height="102" rx="25" fill="none" stroke="url(#ring)" stroke-width="2.5" stroke-opacity="0.88"/>
+  <circle cx="64" cy="70" r="38" fill="url(#glow)"/>
+  <!-- Connected holographic cat-ear prism arc -->
+  <path d="M32 45 L42 22 L56 36 Q64 33 72 36 L86 22 L96 45" fill="none" stroke="url(#ring)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- Four-pointed prism star -->
+  <path d="M64.0,44.0 L72.0,62.0 L90.0,70.0 L72.0,78.0 L64.0,96.0 L56.0,78.0 L38.0,70.0 L56.0,62.0 Z" fill="url(#starGrad)" stroke="#FFFFFF" stroke-width="1.5" stroke-opacity="0.72"/>
+  <circle cx="64" cy="70" r="3.6" fill="#F5C469"/>
+  <path d="M31.0,68.5 L32.6,72.4 L36.5,74.0 L32.6,75.6 L31.0,79.5 L29.4,75.6 L25.5,74.0 L29.4,72.4 Z" fill="#68E1FD" opacity="0.92"/>
+  <path d="M97.0,68.5 L98.6,72.4 L102.5,74.0 L98.6,75.6 L97.0,79.5 L95.4,75.6 L91.5,74.0 L95.4,72.4 Z" fill="#F5C469" opacity="0.92"/>
+</svg>

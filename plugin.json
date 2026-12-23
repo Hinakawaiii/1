@@ -1,0 +1,23 @@
+{
+  "$schema": "https://antigravity.google/schemas/v1/plugin.json",
+  "name": "astral-neko-prism",
+  "displayName": "Astral Neko Prism",
+  "version": "1.0.0",
+  "description": "Anime starlight & cyber-neko Antigravity theme plugin crafted from custom character art, featuring paired Dark/Light palettes, quiet Chat reading wells, and pure-CSS animated SVG wallpapers.",
+  "logo": "assets/logo.svg",
+  "license": "MIT",
+  "keywords": [
+    "theme",
+    "anime",
+    "dark",
+    "light",
+    "prism",
+    "cyber-neko",
+    "starlight"
+  ],
+  "suggestedPrompts": [
+    "Apply the Astral Neko theme and compare Dark and Light modes",
+    "Switch between Astral Neko, Cyber Neko, and Starlight Idol presets",
+    "Install the matching CLI themes into ~/.gemini/antigravity-cli/themes/"
+  ]
+}

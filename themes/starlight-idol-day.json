@@ -1,0 +1,62 @@
+{
+  "id": "starlight-idol-day",
+  "label": "Starlight Idol",
+  "mode": "light",
+  "seeds": {
+    "background": "#FAF4FC",
+    "foreground": "#261730",
+    "primary": "#8E35A8",
+    "primaryForeground": "#FFFFFF",
+    "codeForeground": "#73258A",
+    "sidebar": "#F2E7F7",
+    "card": "#FFFFFF",
+    "homeGlow": "#C76CE326",
+    "border": "#2617301C",
+    "cardBorder": "#26173016",
+    "link": "#185FA6",
+    "success": "#156E48",
+    "warning": "#8D5200",
+    "error": "#B82854",
+    "sidebarStrong": "#E8D8F0",
+    "cardStrong": "#FFFFFF",
+    "borderStrong": "#26173034",
+    "cardBorderStrong": "#2617302A"
+  },
+  "syntax": {
+    "comment": "#6B5578",
+    "punctuation": "#594566",
+    "property": "#A62B6C",
+    "deleted": "#B82854",
+    "inserted": "#156E48",
+    "tag": "#A62B6C",
+    "constant": "#5D46CF",
+    "number": "#8D5200",
+    "string": "#156E48",
+    "attrName": "#8D5200",
+    "builtin": "#185FA6",
+    "operator": "#594566",
+    "variable": "#261730",
+    "attrValue": "#156E48",
+    "keyword": "#8E35A8",
+    "function": "#185FA6",
+    "className": "#7D4800",
+    "regex": "#A62B6C"
+  },
+  "wallpapers": {
+    "home": {
+      "src": "assets/starlight-idol-day-home.svg",
+      "rendering": "auto",
+      "opacity": 1
+    },
+    "chat": {
+      "src": "assets/starlight-idol-day-chat.svg",
+      "rendering": "auto",
+      "opacity": 0.85
+    },
+    "chatColumn": {
+      "src": "assets/starlight-idol-day-column.svg",
+      "rendering": "auto",
+      "opacity": 0.85
+    }
+  }
+}
