@@ -1,0 +1,52 @@
+{
+  "mode": "detailed",
+  "modes": {
+    "off":      { "render": "none",    "max_rows": 0,  "plan": false, "recap": false },
+    "compact":  { "render": "line",    "max_rows": 0,  "plan": true,  "recap": false },
+    "detailed": { "render": "table",   "max_rows": 8,  "plan": true,  "recap": false },
+    "verbose":  { "render": "table",   "max_rows": 20, "plan": true,  "recap": true  }
+  },
+  "icon_set": "default",
+  "icon_sets": {
+    "default": { "ok": "✅", "fail": "❌", "read": "📖", "write": "✏️", "run": "⚡", "web": "🌐", "agent": "🤖", "other": "🔧",
+                 "plan_done": "✅", "plan_doing": "▶️", "plan_todo": "⬜", "plan_bad": "⚠️" },
+    "neko":    { "ok": "✦", "fail": "✖", "read": "◇", "write": "✎", "run": ">_", "web": "☄", "agent": "🐱", "other": "·",
+                 "plan_done": "✦", "plan_doing": "➤", "plan_todo": "◌", "plan_bad": "✖" },
+    "ascii":   { "ok": "[ok]", "fail": "[x]", "read": "R", "write": "W", "run": "$", "web": "@", "agent": "A", "other": "-",
+                 "plan_done": "[x]", "plan_doing": "[>]", "plan_todo": "[ ]", "plan_bad": "[!]" }
+  },
+  "categories": {
+    "read":  ["view_file", "grep_search", "list_dir", "find_by_name", "view_code_item"],
+    "write": ["write_to_file", "replace_file_content", "multi_replace_file_content"],
+    "run":   ["run_command", "manage_task"],
+    "web":   ["google_search", "google_browse", "read_url_content"],
+    "agent": ["invoke_subagent", "define_subagent", "send_message", "swarm"]
+  },
+  "summary_keys": {
+    "run_command": "CommandLine",
+    "view_file": "AbsolutePath",
+    "write_to_file": "TargetFile",
+    "replace_file_content": "TargetFile",
+    "multi_replace_file_content": "TargetFile",
+    "grep_search": "Query",
+    "list_dir": "DirectoryPath",
+    "find_by_name": "Pattern",
+    "google_search": "queries",
+    "google_browse": "urls",
+    "invoke_subagent": "Subagents",
+    "manage_task": "Action"
+  },
+  "hide_tools": ["update_steps", "update_focus"],
+  "plan_tool": "update_steps",
+  "focus_tool": "update_focus",
+  "summary_max": 60,
+  "error_max": 80,
+  "redact_patterns": [
+    "(?i)bearer\\s+[A-Za-z0-9._~+/=-]{8,}",
+    "(?i)(token|secret|passw(?:or)?d|api[_-]?key|authorization)\\s*[=:]\\s*(?:(?:bearer|basic)\\s+)?\\S+",
+    "gh[pousr]_[A-Za-z0-9]{20,}",
+    "sk-[A-Za-z0-9_-]{16,}",
+    "AKIA[0-9A-Z]{16}"
+  ],
+  "timeline_file": true
+}

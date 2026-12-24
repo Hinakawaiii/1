@@ -1,0 +1,13 @@
+{
+  "name": "task-flow",
+  "displayName": "Task Flow",
+  "version": "0.1.0",
+  "description": "Shows the task flow in detail while the agent works: per-round tool-call timeline with status, target and timing, the live plan checklist, and running totals. Rendered as user-only markdown, so it costs the model zero context. Hook level only; tool results are not visible to hooks.",
+  "license": "MIT",
+  "keywords": ["progress", "timeline", "observability", "hooks", "ui"],
+  "suggestedPrompts": [
+    "Switch task-flow to compact mode",
+    "Show the full timeline of the last turn",
+    "Use the neko icon set"
+  ]
+}
