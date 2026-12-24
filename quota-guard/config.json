@@ -1,0 +1,29 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off":        { "dedupe": false, "retry_guard": false, "poll_guard": false, "budgets": false, "soft_invocations": 0, "hard_invocations": 0 },
+    "balanced":   { "dedupe": true,  "retry_guard": true,  "poll_guard": true,  "budgets": true,  "soft_invocations": 40, "hard_invocations": 0 },
+    "strict":     { "dedupe": true,  "retry_guard": true,  "poll_guard": true,  "budgets": true,  "soft_invocations": 25, "hard_invocations": 80 }
+  },
+  "dedupe_tools": {
+    "view_file": "files",
+    "grep_search": "files",
+    "list_dir": "files",
+    "find_by_name": "files",
+    "google_search": "web",
+    "google_browse": "web"
+  },
+  "max_repeats": 1,
+  "mutating_tools": ["run_command", "replace_file_content", "multi_replace_file_content", "write_to_file"],
+  "edit_tools": ["replace_file_content", "multi_replace_file_content", "write_to_file"],
+  "env_change_patterns": ["install", "pip ", "npm ", "pnpm ", "yarn ", "apt", "make", "build", "git checkout", "git pull"],
+  "max_failures": 2,
+  "poll_tools": {
+    "manage_task": { "arg": "Action", "values": ["status", "list"], "limit": 3 }
+  },
+  "budgets": {
+    "invoke_subagent": 6,
+    "generate_image": 5
+  },
+  "metrics": true
+}
