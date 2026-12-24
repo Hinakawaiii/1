@@ -27,7 +27,7 @@ fast-thinking/
 ├── rules/AGENTS.md        常驻规则（7 条）
 ├── skills/fast-thinking/  切换模式、读指标、诊断慢回合
 ├── scripts/fast_think.py  三个 hook 共用入口（仅标准库，失败放行）
-└── tests/                 8 个单测
+└── tests/                 13 个单测
 ```
 
 ### 数据流
@@ -88,3 +88,17 @@ A/B 评估建议：同一批任务分别用 `off` 与 `balanced` 各跑若干次
 # 作为插件目录使用：将 fast-thinking/ 放入 .agents/plugins/ 或 ~/.gemini/config/plugins/
 python3 fast-thinking/tests/test_fast_think.py
 ```
+
+## 10. v0.2.0 优化记录
+
+| 改动 | 原因 |
+|---|---|
+| 续接短语（"继续"、"ok"、"go on" 等）永不判为 trivial | 这类回复依赖上文，若误判会让模型在任务中途被提示"直接作答" |
+| ASCII 关键词改为词边界匹配（CJK 仍为子串） | 避免 `add`↔`address`、`run`↔`prune`、`design`↔`designer` 的误判 |
+| 状态仅在内容变化时写盘，且使用原子替换（tmp + `os.replace`） | 减少每次模型调用的 I/O，避免写到一半被读到半截 JSON |
+| 开启指标时不走 PreInvocation 快速路径 | 否则低于首个阈值的调用不会被计数，`invocations` 指标会偏低（有回归测试） |
+| `metrics.jsonl` 超过 1MB 单代轮转 | 防止无限增长 |
+| 钩子命令改为 `python3 … \|\| python …` | Windows 常无 `python3`（Store 占位程序会失败），回退到 `python` |
+| 缩短会话/回合提示和规则文本；去掉与 quota-guard 重叠的"不重复读取" | 这些文本本身占用上下文额度；两个插件同时启用时职责互不重叠 |
+
+实测（本机 VM）：单次钩子 ≈ 160ms，其中解释器启动 ≈ 145ms，脚本自身 ≈ 15ms；瓶颈在 Python 启动而非逻辑，因此未做更激进的微优化。

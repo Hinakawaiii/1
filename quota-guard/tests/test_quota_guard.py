@@ -137,6 +137,73 @@ class QuotaGuardTest(unittest.TestCase):
                            capture_output=True, text=True)
         self.assertEqual((p.returncode, json.loads(p.stdout)), (0, {}))
 
+    def test_presentation_args_ignored(self):
+        # toolAction/toolSummary differ on every real call; must not defeat dedupe.
+        self.turn()
+        for i in range(2):
+            self.tool("view_file", {"AbsolutePath": "/a.py", "toolAction": f"a{i}", "toolSummary": f"s{i}"})
+        out = self.tool("view_file", {"AbsolutePath": "/a.py", "toolAction": "zzz", "toolSummary": "q"})
+        self.assertEqual(out["decision"], "deny")
+
+    def test_edit_only_invalidates_affected_paths(self):
+        self.turn()
+        a, b = {"AbsolutePath": "/src/a.py"}, {"AbsolutePath": "/src/b.py"}
+        for _ in range(2):
+            self.tool("view_file", a)
+            self.tool("view_file", b)
+        self.tool("replace_file_content", {"TargetFile": "/src/a.py"})
+        self.assertEqual(self.tool("view_file", a), {})            # a was edited: allowed again
+        self.assertEqual(self.tool("view_file", b)["decision"], "deny")  # b untouched: still blocked
+
+    def test_edit_invalidates_directory_search(self):
+        self.turn()
+        g = {"SearchPath": "/src", "Query": "foo"}
+        for _ in range(2):
+            self.tool("grep_search", g)
+        self.tool("write_to_file", {"TargetFile": "/src/new.py"})
+        self.assertEqual(self.tool("grep_search", g), {})
+
+    def test_run_command_invalidates_all_reads(self):
+        self.turn()
+        a = {"AbsolutePath": "/a.py"}
+        for _ in range(2):
+            self.tool("view_file", a)
+        self.tool("run_command", {"CommandLine": "sed -i s/a/b/ /a.py"})
+        self.assertEqual(self.tool("view_file", a), {})
+
+    def test_subagent_budget_counts_units(self):
+        self.assertEqual(self.tool("invoke_subagent", {"Subagents": [{}] * 6}), {})
+        self.assertEqual(self.tool("invoke_subagent", {"Subagents": [{}]})["decision"], "ask")
+
+    def test_command_whitespace_normalized_for_retry(self):
+        self.turn()
+        for c in ("pytest  -x", "pytest -x"):
+            self.tool("run_command", {"CommandLine": c})
+            self.tool("run_command", {"CommandLine": c}, event="PostToolUse", error="e")
+        self.assertEqual(self.tool("run_command", {"CommandLine": "pytest   -x"})["decision"], "deny")
+
+    def test_irrelevant_tool_fast_path_writes_no_state(self):
+        self.tool("update_focus", {"focus": "x"})
+        self.assertFalse(os.path.exists(os.path.join(self.tmp, "scratch", ".quota_guard_state.json")))
+
+    def test_unchanged_state_not_rewritten(self):
+        self.turn()
+        sp = os.path.join(self.tmp, "scratch", ".quota_guard_state.json")
+        self.ev("PreInvocation", invocationNum=1)  # no soft/hard threshold hit, fast path
+        m1 = os.stat(sp).st_mtime_ns
+        self.tool("manage_task", {"Action": "kill", "TaskId": "t"})  # relevant, no state change
+        self.assertEqual(os.stat(sp).st_mtime_ns, m1)
+
+    def test_metrics_rotate(self):
+        d = os.path.join(self.tmp, "data")
+        os.makedirs(d)
+        with open(os.path.join(d, "metrics.jsonl"), "w") as f:
+            f.write("x" * 1_100_000)
+        self.turn()
+        self.ev("Stop")
+        self.assertTrue(os.path.exists(os.path.join(d, "metrics.jsonl.1")))
+        self.assertLess(os.path.getsize(os.path.join(d, "metrics.jsonl")), 1000)
+
 
 if __name__ == "__main__":
     unittest.main()

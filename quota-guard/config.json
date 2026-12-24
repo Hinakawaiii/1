@@ -13,6 +13,8 @@
     "google_search": "web",
     "google_browse": "web"
   },
+  "path_keys": ["AbsolutePath", "TargetFile", "SearchPath", "DirectoryPath", "SearchDirectory", "Path"],
+  "ignore_args": ["toolAction", "toolSummary", "waitForPreviousTools", "WaitMsBeforeAsync", "NotificationTimeoutSeconds", "IsDaemon", "Description", "Instruction"],
   "max_repeats": 1,
   "mutating_tools": ["run_command", "replace_file_content", "multi_replace_file_content", "write_to_file"],
   "edit_tools": ["replace_file_content", "multi_replace_file_content", "write_to_file"],
@@ -24,6 +26,9 @@
   "budgets": {
     "invoke_subagent": 6,
     "generate_image": 5
+  },
+  "budget_units": {
+    "invoke_subagent": "Subagents"
   },
   "metrics": true
 }

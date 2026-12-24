@@ -1,7 +1,7 @@
 {
   "name": "quota-guard",
   "displayName": "Quota Guard",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Prevents wasted quota in Antigravity: blocks redundant repeated reads/searches, stops retry loops on failing commands and status polling, asks before runaway subagent/image spend, and warns on over-long turns. Hook level only; counts calls, not tokens.",
   "license": "MIT",
   "keywords": ["quota", "cost", "guard", "hooks", "rules"],

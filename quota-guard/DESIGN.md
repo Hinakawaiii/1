@@ -29,7 +29,7 @@ quota-guard/
 ├── rules/AGENTS.md           常驻节省额度规则（7 条）
 ├── skills/quota-guard/       配置、报告、解释拦截
 ├── scripts/quota_guard.py    单一入口，按 hookEventName 分发，仅标准库
-└── tests/                    14 个单测
+└── tests/                    23 个单测
 ```
 
 ```mermaid
@@ -48,7 +48,7 @@ flowchart TD
 ### 状态模型
 
 按 `conversationId` 存于 `artifactDirectoryPath/scratch/.quota_guard_state.json`，`fcntl` 加锁（并行工具调用会并发触发钩子）。
-- `fepoch`：任何修改类工具（含 `run_command`）调用后 +1。文件类只读去重只在同一 `fepoch` 内有效，因此"读 → 改 → 再读"不会被误拦。
+- ~~`fepoch`~~（v0.1）：已在 v0.2 由"按路径失效"取代，见第 10 节。
 - `eepoch`：仅编辑工具或命中安装/构建类模式的命令后 +1，用于判断"失败命令是否有机会已被修复"。
 - 回合状态在 `invocationNum==0` 时重置（用户可能在回合之间改过文件）；预算与统计按会话累计，统计在 `Stop` 落盘后清零。
 
@@ -97,3 +97,18 @@ flowchart TD
 # 将 quota-guard/ 放入 .agents/plugins/ 或 ~/.gemini/config/plugins/
 python3 quota-guard/tests/test_quota_guard.py
 ```
+
+## 10. v0.2.0 优化记录
+
+| 改动 | 原因 |
+|---|---|
+| **修复：调用签名忽略展示类参数**（`toolAction`、`toolSummary`、`waitForPreviousTools`、`Description` 等，见 `ignore_args`） | v0.1 把这些字段算进签名，而它们每次调用都不同，真实场景下去重和失败重试保护几乎不会命中 |
+| 命令行空白折叠后再比较 | `pytest  -x` 与 `pytest -x` 视为同一命令 |
+| 文件类去重改为**按路径失效**：编辑 `/src/a.py` 只清除与该路径相关的读取（同文件、其上层目录搜索、其下层路径）；`run_command` 仍清除全部 | v0.1 任意修改会使所有去重失效，漏掉了本该拦截的重复读取 |
+| 子代理预算按 `Subagents` 数组长度计数（`budget_units`） | 一次调用可启动多个子代理，v0.1 只按调用次数计 |
+| 不相关工具走快速路径：不加锁、不读写状态 | `PreToolUse` 匹配所有工具，大多数调用与本插件无关 |
+| 状态仅在变化时原子写盘；指标 1MB 轮转 | 减少 I/O、防止无限增长 |
+| 钩子命令改为 `python3 … \|\| python …` | Windows 兼容 |
+| 缩短提示与规则文本 | 注入文本本身消耗额度 |
+
+已知局限：路径失效只认 `path_keys` 中配置的参数名；宿主若使用其他参数名，会退化为保守行为（视为路径未知，任何编辑都会使其失效），不会造成误拦。
