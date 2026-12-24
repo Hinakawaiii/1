@@ -1,0 +1,40 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "clamp_reads": false, "rewrite_commands": false, "monitor": false, "session_hint": false
+    },
+    "balanced": {
+      "clamp_reads": true, "rewrite_commands": true, "monitor": true, "session_hint": true,
+      "read_bytes": 30000, "head_lines": 250, "max_range": 500,
+      "monitor_kb": [300, 600, 900]
+    },
+    "aggressive": {
+      "clamp_reads": true, "rewrite_commands": true, "monitor": true, "session_hint": true,
+      "read_bytes": 15000, "head_lines": 150, "max_range": 300,
+      "monitor_kb": [150, 350, 600]
+    }
+  },
+  "read_tool": "view_file",
+  "skip_ext": [".png", ".jpg", ".jpeg", ".gif", ".webp", ".pdf", ".svg", ".ico", ".mp4", ".mov", ".mp3", ".wav"],
+  "command_tool": "run_command",
+  "shell_meta": "|;&<>`$()",
+  "command_rewrites": [
+    {
+      "name": "git-log-limit",
+      "match": "^\\s*git\\s+log\\b",
+      "unless": "\\s-n\\s*\\d|\\s-\\d+\\b|--max-count|\\s-n\\d|--since|--after|\\s-[SGL]\\b",
+      "insert_after": "git log",
+      "insert": " -n 50"
+    },
+    {
+      "name": "pip-quiet",
+      "match": "^\\s*(python3?\\s+-m\\s+)?pip3?\\s+install\\b",
+      "unless": "\\s-q+\\b|--quiet",
+      "insert_after": "install",
+      "insert": " -q"
+    }
+  ],
+  "bytes_per_token": 4,
+  "metrics": true
+}

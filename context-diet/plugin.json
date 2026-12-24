@@ -1,0 +1,13 @@
+{
+  "name": "context-diet",
+  "displayName": "Context Diet",
+  "version": "0.1.0",
+  "description": "Keeps the conversation context lean: clamps oversized file reads, trims known-noisy commands, watches context growth and prompts a handoff summary before it bloats, and asks the model not to echo context in its reasoning. Hook level only; sizes are estimates.",
+  "license": "MIT",
+  "keywords": ["context", "tokens", "hooks", "rules", "handoff"],
+  "suggestedPrompts": [
+    "Show my context-diet report",
+    "Switch context-diet to aggressive mode",
+    "Write a handoff summary so I can start a fresh conversation"
+  ]
+}
