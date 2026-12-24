@@ -1,0 +1,19 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off":        { "session_hint": false, "turn_hint": false, "nudge_at": [] },
+    "balanced":   { "session_hint": true,  "turn_hint": true,  "nudge_at": [8, 16] },
+    "aggressive": { "session_hint": true,  "turn_hint": true,  "nudge_at": [5, 10, 16] }
+  },
+  "trivial_max_chars": 60,
+  "complex_keywords": [
+    "架构", "重构", "设计", "根因", "排查", "安全", "迁移", "性能", "并发",
+    "architecture", "refactor", "design", "root cause", "debug", "security",
+    "migrate", "performance", "concurrency", "race condition"
+  ],
+  "action_keywords": [
+    "修复", "实现", "添加", "删除", "修改", "运行", "测试", "写", "创建",
+    "fix", "implement", "add", "remove", "change", "run", "test", "write", "create", "build"
+  ],
+  "metrics": true
+}

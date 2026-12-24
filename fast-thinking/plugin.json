@@ -1,0 +1,13 @@
+{
+  "name": "fast-thinking",
+  "displayName": "Fast Thinking",
+  "version": "0.1.0",
+  "description": "Cuts wasted thinking time in Antigravity: adaptive effort hints by task complexity, parallel tool-call guidance, and convergence nudges for long tool loops. Prompt/hook level only; does not change model decoding.",
+  "license": "MIT",
+  "keywords": ["performance", "latency", "thinking", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Switch fast-thinking to aggressive mode",
+    "Show my fast-thinking metrics",
+    "Why was this turn slow?"
+  ]
+}

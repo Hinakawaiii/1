@@ -1,0 +1,13 @@
+{
+  "fast-thinking": {
+    "SessionStart": [
+      { "type": "command", "command": "python3 ./scripts/fast_think.py", "timeout": 5 }
+    ],
+    "PreInvocation": [
+      { "type": "command", "command": "python3 ./scripts/fast_think.py", "timeout": 5 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python3 ./scripts/fast_think.py", "timeout": 5 }
+    ]
+  }
+}
