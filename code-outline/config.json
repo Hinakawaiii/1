@@ -1,0 +1,7 @@
+{
+  "max_file_bytes": 1048576,
+  "default_max_symbols": 120,
+  "default_max_lines": 200,
+  "default_max_results": 40,
+  "skip_dirs": [".git", "node_modules", ".venv", "venv", "__pycache__", ".pytest_cache", ".data", "dist", "build", "target"]
+}

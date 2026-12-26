@@ -1,0 +1,7 @@
+{
+  "git-hygiene": {
+    "Stop": [
+      { "type": "command", "command": "python ./scripts/git_hygiene.py || python3 ./scripts/git_hygiene.py", "timeout": 5 }
+    ]
+  }
+}

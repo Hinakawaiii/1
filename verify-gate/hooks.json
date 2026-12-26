@@ -1,0 +1,18 @@
+{
+  "verify-gate": {
+    "PreInvocation": [
+      { "type": "command", "command": "python ./scripts/verify_gate.py || python3 ./scripts/verify_gate.py", "timeout": 5 }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "write_file|edit_file|write_to_file|replace_file_content|multi_replace_file_content|run_command",
+        "hooks": [
+          { "type": "command", "command": "python ./scripts/verify_gate.py || python3 ./scripts/verify_gate.py", "timeout": 5 }
+        ]
+      }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python ./scripts/verify_gate.py || python3 ./scripts/verify_gate.py", "timeout": 5 }
+    ]
+  }
+}

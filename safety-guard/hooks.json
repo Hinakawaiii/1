@@ -1,0 +1,10 @@
+{
+  "safety-guard": {
+    "SessionStart": [
+      { "type": "command", "command": "python ./scripts/safety_guard.py || python3 ./scripts/safety_guard.py", "timeout": 5 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python ./scripts/safety_guard.py || python3 ./scripts/safety_guard.py", "timeout": 5 }
+    ]
+  }
+}

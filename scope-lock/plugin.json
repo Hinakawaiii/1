@@ -1,0 +1,13 @@
+{
+  "name": "scope-lock",
+  "displayName": "Scope Lock",
+  "version": "0.1.0",
+  "description": "Enforces read-only/allowed path boundaries, detects explicit user no-delete/no-move constraints per session, and injects a concise constraint anchor on long turns to prevent drift.",
+  "license": "MIT",
+  "keywords": ["scope", "lock", "guard", "constraints", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Configure read-only paths for scope-lock",
+    "Explain why scope-lock prompted on a file edit or move",
+    "Switch scope-lock to strict mode"
+  ]
+}

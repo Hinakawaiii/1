@@ -1,0 +1,13 @@
+{
+  "name": "code-outline",
+  "displayName": "Code Outline MCP",
+  "version": "0.1.0",
+  "description": "Local zero-dependency MCP server exposing symbol-level outlines (get_outline, read_symbol, search_symbols) for Python AST, JS/TS, Go, Rust, Markdown, and JSON so the agent locates symbols before reading file slices.",
+  "license": "MIT",
+  "keywords": ["mcp", "ast", "outline", "symbols", "context", "navigation"],
+  "suggestedPrompts": [
+    "Inspect the symbol outline of a large source file before reading it",
+    "Read a specific function or class method by symbol name",
+    "Search symbol definitions across a workspace directory"
+  ]
+}

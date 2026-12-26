@@ -1,0 +1,13 @@
+{
+  "name": "theme-studio",
+  "displayName": "Theme Studio",
+  "version": "0.1.0",
+  "description": "Zero-hook Antigravity theme toolkit: derives matching CLI and IDE color themes from App themes, verifies WCAG AA/AAA contrast across seeds and 18 syntax tokens, audits SVG wallpapers for safety/reduced-motion, and builds distribution zip archives.",
+  "license": "MIT",
+  "keywords": ["theme", "wcag", "contrast", "svg", "cli-theme", "ide-theme"],
+  "suggestedPrompts": [
+    "Audit WCAG contrast ratios across all theme JSON files",
+    "Derive matching CLI and IDE themes from an App theme JSON",
+    "Audit SVG wallpapers and package the theme plugin zip"
+  ]
+}

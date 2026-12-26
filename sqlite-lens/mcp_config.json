@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "sqlite-lens": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-c",
+        "import os,runpy; runpy.run_path(os.path.join(os.environ.get('PLUGIN_ROOT','.'),'scripts','sqlite_lens_mcp.py'), run_name='__main__')"
+      ]
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "name": "dep-doctor",
+  "displayName": "Dep Doctor",
+  "version": "0.1.0",
+  "description": "Zero-hook dependency and cross-platform environment checker: compares AST imports against requirements/pyproject, flags unguarded Windows/POSIX platform modules, and checks installed packages.",
+  "license": "MIT",
+  "keywords": ["dependencies", "requirements", "cross-platform", "windows", "linux", "doctor"],
+  "suggestedPrompts": [
+    "Check if all Python imports match requirements.txt",
+    "Audit platform-specific imports for Windows vs Linux compatibility",
+    "Check which declared dependencies are installed in the current environment"
+  ]
+}

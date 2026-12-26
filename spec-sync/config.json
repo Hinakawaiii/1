@@ -1,0 +1,5 @@
+{
+  "skip_dirs": [".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".data", "dist", "build"],
+  "plan_dirs": ["docs/plans", "docs/specs"],
+  "ignore_link_prefixes": ["http://", "https://", "mailto:", "tel:", "file://", "conversation://"]
+}

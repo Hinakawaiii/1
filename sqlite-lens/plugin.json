@@ -1,0 +1,13 @@
+{
+  "name": "sqlite-lens",
+  "displayName": "SQLite & JSONL Lens MCP",
+  "version": "0.1.0",
+  "description": "Zero-hook strictly read-only MCP server for inspecting SQLite schemas, running bounded read-only queries (mode=ro + query_only), and summarizing JSONL files without flooding context.",
+  "license": "MIT",
+  "keywords": ["sqlite", "jsonl", "database", "readonly", "mcp", "inspection"],
+  "suggestedPrompts": [
+    "Inspect tables, row counts, and columns of a SQLite database",
+    "Run a bounded read-only SELECT query on a SQLite file",
+    "Summarize the keys and sample rows of a JSONL file"
+  ]
+}

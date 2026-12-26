@@ -1,0 +1,13 @@
+{
+  "name": "spec-sync",
+  "displayName": "Spec Sync",
+  "version": "0.1.0",
+  "description": "Zero-hook documentation and plan drift checker: validates relative Markdown links, compares README/SKILL CLI flags against argparse AST definitions, and summarizes plan checklist progress.",
+  "license": "MIT",
+  "keywords": ["docs", "specs", "plans", "markdown", "argparse", "drift"],
+  "suggestedPrompts": [
+    "Check for broken links across Markdown docs and plans",
+    "Verify that documented CLI flags match actual Python argparse code",
+    "Summarize completion progress across docs/plans/"
+  ]
+}

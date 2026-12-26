@@ -1,0 +1,7 @@
+{
+  "test_dirs": ["tests", "test"],
+  "skip_dirs": [".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".data", "dist", "build"],
+  "default_max_fail_lines": 20,
+  "default_timeout_sec": 60,
+  "max_targets": 25
+}

@@ -1,0 +1,30 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "no_verify_guard": false,
+      "artifact_stage_guard": false,
+      "broad_add_guard": false,
+      "protect_branch_commit": false,
+      "no_verify_action": "ask"
+    },
+    "balanced": {
+      "no_verify_guard": true,
+      "artifact_stage_guard": true,
+      "broad_add_guard": true,
+      "protect_branch_commit": false,
+      "no_verify_action": "ask"
+    },
+    "strict": {
+      "no_verify_guard": true,
+      "artifact_stage_guard": true,
+      "broad_add_guard": true,
+      "protect_branch_commit": true,
+      "no_verify_action": "deny"
+    }
+  },
+  "protected_branches": ["main", "master"],
+  "dirty_artifact_names": [".data", "__pycache__", ".pytest_cache", ".DS_Store", "node_modules", ".venv"],
+  "dirty_artifact_exts": [".pyc", ".pyo", ".tmp"],
+  "metrics": true
+}

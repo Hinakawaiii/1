@@ -1,0 +1,27 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "inject_handoff": false,
+      "inject_notes": false,
+      "save_handoff": false
+    },
+    "balanced": {
+      "inject_handoff": true,
+      "inject_notes": true,
+      "save_handoff": true
+    },
+    "minimal": {
+      "inject_handoff": true,
+      "inject_notes": false,
+      "save_handoff": true
+    }
+  },
+  "handoff_ttl_hours": 72,
+  "max_handoff_chars": 2400,
+  "max_handoff_preview_chars": 800,
+  "max_notes_stored": 30,
+  "max_notes_inject": 10,
+  "max_inject_chars": 1400,
+  "metrics": true
+}

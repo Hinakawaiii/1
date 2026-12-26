@@ -1,0 +1,13 @@
+{
+  "name": "git-hygiene",
+  "displayName": "Git Hygiene",
+  "version": "0.1.0",
+  "description": "Keeps Git commits clean: blocks staging runtime/cache artifacts (.data, __pycache__, *.pyc), guards against --no-verify hook bypasses, warns on broad git add when unignored clutter exists, and optionally guards direct commits to main/master.",
+  "license": "MIT",
+  "keywords": ["git", "commits", "hygiene", "branches", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Review staged changes against the git-hygiene checklist",
+    "Switch git-hygiene to strict mode to guard commits on main",
+    "Show my git-hygiene report"
+  ]
+}

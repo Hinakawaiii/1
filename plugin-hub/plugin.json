@@ -1,0 +1,13 @@
+{
+  "name": "plugin-hub",
+  "displayName": "Plugin Hub",
+  "version": "0.1.0",
+  "description": "Zero-overhead management toolkit for Antigravity plugin suites: aggregates metrics.jsonl across plugins, checks rules budget and hook latency (doctor --bench), switches presets cleanly, and installs plugin directories without altering the source repo.",
+  "license": "MIT",
+  "keywords": ["telemetry", "doctor", "benchmark", "profiles", "plugins", "management"],
+  "suggestedPrompts": [
+    "Run plugin-hub doctor to inspect hooks, rules budget, and latency",
+    "Generate a unified metrics report across all installed plugins",
+    "Preview switching the plugin suite to eco mode"
+  ]
+}

@@ -1,0 +1,47 @@
+{
+  "presets": {
+    "off": {
+      "fast-thinking": "off",
+      "quota-guard": "off",
+      "context-diet": "off",
+      "safety-guard": "off",
+      "verify-gate": "off",
+      "session-memory": "off",
+      "scope-lock": "off",
+      "git-hygiene": "off"
+    },
+    "balanced": {
+      "fast-thinking": "balanced",
+      "quota-guard": "balanced",
+      "context-diet": "balanced",
+      "safety-guard": "balanced",
+      "verify-gate": "balanced",
+      "session-memory": "balanced",
+      "scope-lock": "balanced",
+      "git-hygiene": "balanced"
+    },
+    "eco": {
+      "fast-thinking": "aggressive",
+      "quota-guard": "balanced",
+      "context-diet": "aggressive",
+      "safety-guard": "balanced",
+      "verify-gate": "balanced",
+      "session-memory": "balanced",
+      "scope-lock": "balanced",
+      "git-hygiene": "balanced"
+    },
+    "strict": {
+      "fast-thinking": "balanced",
+      "quota-guard": "strict",
+      "context-diet": "aggressive",
+      "safety-guard": "strict",
+      "verify-gate": "strict",
+      "session-memory": "balanced",
+      "scope-lock": "strict",
+      "git-hygiene": "strict"
+    }
+  },
+  "bytes_per_token": 4,
+  "rules_budget_tokens": 20000,
+  "max_rule_bytes": 24000
+}

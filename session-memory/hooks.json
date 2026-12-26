@@ -1,0 +1,10 @@
+{
+  "session-memory": {
+    "SessionStart": [
+      { "type": "command", "command": "python ./scripts/session_memory.py || python3 ./scripts/session_memory.py", "timeout": 5 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python ./scripts/session_memory.py || python3 ./scripts/session_memory.py", "timeout": 5 }
+    ]
+  }
+}

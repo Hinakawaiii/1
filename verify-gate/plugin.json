@@ -1,0 +1,13 @@
+{
+  "name": "verify-gate",
+  "displayName": "Verify Gate",
+  "version": "0.1.0",
+  "description": "Tracks edited code files during a turn, catches Python/JSON syntax errors immediately without littering __pycache__, and nudges once before stopping if code edits remain unverified.",
+  "license": "MIT",
+  "keywords": ["quality", "verification", "testing", "lint", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Show my verify-gate report",
+    "Switch verify-gate to strict mode",
+    "Why did verify-gate ask me to verify before stopping?"
+  ]
+}

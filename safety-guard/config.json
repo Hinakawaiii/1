@@ -1,0 +1,66 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "session_hint": false,
+      "destructive_cmd": false,
+      "sensitive_files": false,
+      "secret_scan": false,
+      "sensitive_read_action": "ask"
+    },
+    "balanced": {
+      "session_hint": true,
+      "destructive_cmd": true,
+      "sensitive_files": true,
+      "secret_scan": true,
+      "sensitive_read_action": "ask"
+    },
+    "strict": {
+      "session_hint": true,
+      "destructive_cmd": true,
+      "sensitive_files": true,
+      "secret_scan": true,
+      "sensitive_read_action": "deny"
+    }
+  },
+  "command_tool": "run_command",
+  "read_tools": ["view_file"],
+  "edit_tools": ["write_to_file", "replace_file_content", "multi_replace_file_content"],
+  "path_keys": ["AbsolutePath", "TargetFile", "Path"],
+  "deny_cmd_patterns": [
+    "(?i)\\brm\\s+-[a-zA-Z]*[rR][a-zA-Z]*f[a-zA-Z]*\\s+(/\\s*$|/\\*|~/?\\s*$|\\$HOME/?\\s*$|C:\\\\\\\\?\\s*$)",
+    "(?i)\\b(mkfs(\\.[a-z0-9]+)?|wipefs|fdisk|parted)\\b",
+    "(?i)\\bdd\\b[^\\n]*\\bof=/dev/(sd[a-z]|nvme\\d|vd[a-z]|hd[a-z]|disk\\d)",
+    ":\\(\\)\\s*\\{\\s*:\\s*\\|\\s*:\\s*&\\s*\\}\\s*;\\s*:",
+    "(?i)\\b(curl|wget)\\b[^\\n|]*\\|\\s*(sudo\\s+)?(ba|z|da|k)?sh\\b",
+    "/opt/antigravity/tokens\\b"
+  ],
+  "force_ask_cmd_patterns": [
+    "(?i)\\bgit\\s+push\\b[^\\n]*(\\s--force\\b|\\s-f\\b|\\s--force-with-lease\\b)",
+    "(?i)\\bgit\\s+reset\\s+--hard\\b",
+    "(?i)\\bgit\\s+clean\\s+-[a-zA-Z]*[fd][a-zA-Z]*",
+    "(?i)\\brm\\s+-[a-zA-Z]*[rR][a-zA-Z]*",
+    "(?i)\\b(drop\\s+(table|database|schema)|truncate\\s+table)\\b",
+    "(?i)\\bdocker\\s+(system|volume)\\s+prune\\b",
+    "(?i)\\bchmod\\s+-R\\s+777\\b"
+  ],
+  "sensitive_file_names": [
+    ".env", ".env.local", ".env.production", ".env.development",
+    "id_rsa", "id_ed25519", "id_dsa", ".npmrc", ".pypirc", ".netrc",
+    "credentials.json", "service-account.json"
+  ],
+  "sensitive_file_exts": [".pem", ".key", ".p12", ".pfx", ".keystore"],
+  "sensitive_path_markers": ["/.ssh/", "/.aws/", "/.gnupg/", "/opt/antigravity/tokens"],
+  "safe_template_suffixes": [".example", ".sample", ".template", ".dist"],
+  "secret_patterns": [
+    { "name": "private-key-block", "regex": "-----BEGIN (RSA |EC |OPENSSH |PGP |DSA )?PRIVATE KEY-----" },
+    { "name": "github-classic-token", "regex": "\\bgh[pousr]_[A-Za-z0-9]{20,}\\b" },
+    { "name": "github-fine-token", "regex": "\\bgithub_pat_[A-Za-z0-9_]{20,}\\b" },
+    { "name": "aws-access-key", "regex": "\\bAKIA[0-9A-Z]{16}\\b" },
+    { "name": "google-api-key", "regex": "\\bAIza[0-9A-Za-z\\-_]{35}\\b" },
+    { "name": "generic-sk-key", "regex": "\\bsk-(proj-|live-|test-)?[A-Za-z0-9]{24,}\\b" },
+    { "name": "slack-token", "regex": "\\bxox[baprs]-[0-9A-Za-z-]{16,}\\b" }
+  ],
+  "placeholder_markers": ["EXAMPLE", "DUMMY", "PLACEHOLDER", "YOUR_", "XXXX", "00000000"],
+  "metrics": true
+}

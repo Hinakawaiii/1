@@ -1,0 +1,13 @@
+{
+  "name": "log-slicer",
+  "displayName": "Log Slicer MCP",
+  "version": "0.1.0",
+  "description": "Zero-hook MCP server for digesting large logs and build errors: deduplicates repeated tracebacks, folds framework/site-packages frames, and slices bounded error windows.",
+  "license": "MIT",
+  "keywords": ["logs", "traceback", "errors", "mcp", "debugging", "context"],
+  "suggestedPrompts": [
+    "Group and summarize repeated tracebacks in a large log file",
+    "Extract only unique error blocks from a build log",
+    "Show a bounded context window around a pattern in a log"
+  ]
+}

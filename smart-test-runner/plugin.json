@@ -1,0 +1,13 @@
+{
+  "name": "smart-test-runner",
+  "displayName": "Smart Test Runner",
+  "version": "0.1.0",
+  "description": "Zero-hook MCP and CLI plugin that maps changed source files to affected Python tests via AST import graphs and runs targeted tests with compact failure summaries.",
+  "license": "MIT",
+  "keywords": ["testing", "ast", "mcp", "pytest", "unittest", "incremental"],
+  "suggestedPrompts": [
+    "Find which tests are affected by my recent changes",
+    "Run only the affected tests with compact failure output",
+    "Inspect the import dependency mapping for a module"
+  ]
+}

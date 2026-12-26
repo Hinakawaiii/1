@@ -1,0 +1,13 @@
+{
+  "name": "safety-guard",
+  "displayName": "Safety Guard",
+  "version": "0.1.0",
+  "description": "Protects Antigravity sessions from destructive shell/git commands, credential file access, and hardcoded secrets before tools execute. Hook level only; fail-open on internal errors.",
+  "license": "MIT",
+  "keywords": ["safety", "security", "secrets", "guard", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Show my safety-guard report",
+    "Switch safety-guard to strict mode",
+    "Why did safety-guard block or prompt that call?"
+  ]
+}

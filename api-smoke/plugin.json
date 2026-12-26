@@ -1,0 +1,13 @@
+{
+  "name": "api-smoke",
+  "displayName": "API Smoke",
+  "version": "0.1.0",
+  "description": "Zero-hook local HTTP smoke and contract test runner: waits for /health readiness, executes declarative JSON test suites with status/field assertions and P50/P95 latency stats, and defaults to loopback-only targets.",
+  "license": "MIT",
+  "keywords": ["http", "api", "smoke-test", "contract", "healthcheck", "latency"],
+  "suggestedPrompts": [
+    "Wait for a local service /health endpoint to become ready",
+    "Run a declarative HTTP contract smoke suite against localhost",
+    "Measure P50 and P95 latency of local API endpoints"
+  ]
+}

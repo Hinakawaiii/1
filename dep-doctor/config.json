@@ -1,0 +1,24 @@
+{
+  "skip_dirs": [".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".data", "dist", "build"],
+  "test_dirs": ["tests", "test"],
+  "pkg_aliases": {
+    "pillow": ["pil"],
+    "pyyaml": ["yaml"],
+    "opencv-python": ["cv2"],
+    "opencv-python-headless": ["cv2"],
+    "beautifulsoup4": ["bs4"],
+    "scikit-learn": ["sklearn"],
+    "python-dotenv": ["dotenv"],
+    "pywin32": ["win32api", "win32con", "win32gui", "win32process", "win32file", "pywintypes"],
+    "pyqt6": ["pyqt6"],
+    "pyqt5": ["pyqt5"],
+    "pyside6": ["pyside6"],
+    "pymupdf": ["fitz"],
+    "faster-whisper": ["faster_whisper"],
+    "python-docx": ["docx"],
+    "pycryptodome": ["crypto"]
+  },
+  "windows_only_modules": ["winreg", "msvcrt", "winsound", "win32api", "win32con", "win32gui", "win32process", "win32file", "pywintypes", "comtypes", "pycaw"],
+  "posix_only_modules": ["fcntl", "termios", "tty", "pty", "pwd", "grp", "resource"],
+  "cli_only_packages": ["pytest", "ruff", "mypy", "black", "flake8", "pyinstaller", "pip", "setuptools", "wheel", "uvicorn", "gunicorn"]
+}

@@ -1,0 +1,35 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "path_guard": false,
+      "auto_detect_constraints": false,
+      "anchor_nudge_at": 0,
+      "action": "ask"
+    },
+    "balanced": {
+      "path_guard": true,
+      "auto_detect_constraints": true,
+      "anchor_nudge_at": 10,
+      "action": "ask"
+    },
+    "strict": {
+      "path_guard": true,
+      "auto_detect_constraints": true,
+      "anchor_nudge_at": 8,
+      "action": "deny"
+    }
+  },
+  "read_only_paths": [],
+  "allowed_write_paths": [],
+  "no_delete": false,
+  "no_move": false,
+  "edit_tools": ["write_to_file", "replace_file_content", "multi_replace_file_content"],
+  "command_tool": "run_command",
+  "path_keys": ["TargetFile", "AbsolutePath", "Path"],
+  "no_delete_phrases": ["不删除", "不要删除", "别删", "禁止删除", "do not delete", "don't delete", "never delete"],
+  "no_move_phrases": ["不移动", "不要移动", "别移动", "禁止移动", "do not move", "don't move", "never move"],
+  "delete_cmd_regex": "(?i)(?:^|[;&|]\\s*|\\s)(?:rm|unlink|rmdir|git\\s+rm|Remove-Item)\\b",
+  "move_cmd_regex": "(?i)(?:^|[;&|]\\s*|\\s)(?:mv|git\\s+mv|Move-Item|Rename-Item)\\b",
+  "metrics": true
+}

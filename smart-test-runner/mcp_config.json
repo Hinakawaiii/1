@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "smart-test-runner": {
+      "command": "python",
+      "args": [
+        "-B",
+        "-c",
+        "import os,runpy; runpy.run_path(os.path.join(os.environ.get('PLUGIN_ROOT','.'),'scripts','smart_test_runner.py'), run_name='__main__')"
+      ]
+    }
+  }
+}

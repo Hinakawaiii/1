@@ -1,0 +1,10 @@
+{
+  "scope-lock": {
+    "PreInvocation": [
+      { "type": "command", "command": "python ./scripts/scope_lock.py || python3 ./scripts/scope_lock.py", "timeout": 5 }
+    ],
+    "Stop": [
+      { "type": "command", "command": "python ./scripts/scope_lock.py || python3 ./scripts/scope_lock.py", "timeout": 5 }
+    ]
+  }
+}

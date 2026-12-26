@@ -1,0 +1,36 @@
+{
+  "mode": "balanced",
+  "modes": {
+    "off": {
+      "syntax_check": false,
+      "stop_gate": false,
+      "require_verify_for_edits": false
+    },
+    "balanced": {
+      "syntax_check": true,
+      "stop_gate": true,
+      "require_verify_for_edits": true
+    },
+    "strict": {
+      "syntax_check": true,
+      "stop_gate": true,
+      "require_verify_for_edits": true
+    }
+  },
+  "edit_tools": ["write_file", "edit_file", "write_to_file", "replace_file_content", "multi_replace_file_content"],
+  "command_tool": "run_command",
+  "path_keys": ["TargetFile", "AbsolutePath", "Path"],
+  "code_exts": [".py", ".js", ".jsx", ".ts", ".tsx", ".go", ".rs", ".java", ".c", ".cpp", ".json"],
+  "syntax_check_exts": [".py", ".json"],
+  "ignore_path_markers": ["/scratch/", "/.data/", "/.gemini/"],
+  "verify_cmd_patterns": [
+    "(?i)\\b(pytest|py\\.test|unittest|nosetests|tox|nox)\\b",
+    "(?i)\\bpython3?\\s+(-B\\s+)?-m\\s+(unittest|pytest|py_compile|compileall)\\b",
+    "(?i)\\b(ruff|flake8|mypy|pyright|pylint|black\\s+--check)\\b",
+    "(?i)\\b(npm|pnpm|yarn|bun)\\s+(run\\s+)?(test|lint|check|typecheck|build)\\b",
+    "(?i)\\b(vitest|jest|mocha|eslint|tsc|biome)\\b",
+    "(?i)\\b(go\\s+test|go\\s+vet|cargo\\s+test|cargo\\s+check|cargo\\s+clippy|mvn\\s+test|gradle\\s+test)\\b",
+    "(?i)\\bnode\\s+--check\\b"
+  ],
+  "metrics": true
+}

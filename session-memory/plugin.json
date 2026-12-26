@@ -1,0 +1,13 @@
+{
+  "name": "session-memory",
+  "displayName": "Session Memory",
+  "version": "0.1.0",
+  "description": "Bridges context-diet handoff summaries and concise workspace notes across conversations using SessionStart and Stop hooks only (zero per-step latency).",
+  "license": "MIT",
+  "keywords": ["memory", "handoff", "continuity", "session", "hooks", "rules"],
+  "suggestedPrompts": [
+    "Show saved memory and handoff for this workspace",
+    "Remember our test command and project conventions",
+    "Clear the previous session handoff"
+  ]
+}

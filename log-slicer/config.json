@@ -1,0 +1,8 @@
+{
+  "max_file_bytes": 20971520,
+  "default_max_blocks": 10,
+  "default_context_lines": 3,
+  "default_max_groups": 8,
+  "default_max_hits": 5,
+  "noise_frame_markers": ["site-packages", "dist-packages", "node_modules", "/usr/lib/python", "\\Python3", "importlib._bootstrap"]
+}
